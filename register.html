@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | School E-Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="login.html">
+    <style>
+        .auth-page { min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--primary-dark),var(--primary)); padding:20px; }
+        .auth-container { background:white; border-radius:var(--radius-lg); overflow:hidden; display:flex; max-width:900px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,0.3); }
+        .auth-sidebar { background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:white; padding:50px 40px; width:40%; display:flex; flex-direction:column; justify-content:center; }
+        .auth-sidebar h2 { font-size:1.8rem; margin-bottom:15px; }
+        .auth-sidebar p { opacity:0.8; font-size:0.95rem; line-height:1.7; margin-bottom:30px; }
+        .auth-sidebar .features { list-style:none; }
+        .auth-sidebar .features li { display:flex; align-items:center; gap:10px; margin-bottom:12px; font-size:0.9rem; opacity:0.9; }
+        .auth-sidebar .features i { color:var(--secondary-light); }
+        .auth-form-section { flex:1; padding:50px 40px; }
+        .auth-form-section .logo { margin-bottom:25px; }
+        .auth-form-section h3 { font-family:'Inter',sans-serif; font-size:1.5rem; margin-bottom:8px; }
+        .auth-form-section > p { color:var(--text-medium); margin-bottom:25px; font-size:0.9rem; }
+        .form-group { margin-bottom:16px; }
+        .form-group label { display:block; font-size:0.85rem; font-weight:600; margin-bottom:6px; }
+        .form-group .input-wrapper { position:relative; }
+        .form-group .input-wrapper i { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--text-light); }
+        .form-group input, .form-group select { width:100%; padding:12px 14px 12px 42px; border:1px solid var(--border); border-radius:var(--radius-sm); font-size:0.95rem; font-family:'Inter',sans-serif; outline:none; transition:var(--transition); }
+        .form-group input:focus, .form-group select:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(30,58,95,0.1); }
+        .form-row { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+        .auth-submit { width:100%; padding:14px; background:var(--primary); color:white; border:none; border-radius:var(--radius-sm); font-size:1rem; font-weight:600; cursor:pointer; transition:var(--transition); font-family:'Inter',sans-serif; margin-top:5px; }
+        .auth-submit:hover { background:var(--primary-light); }
+        .auth-submit:disabled { opacity:0.6; cursor:not-allowed; }
+        .auth-footer { text-align:center; margin-top:18px; font-size:0.9rem; color:var(--text-medium); }
+        .auth-footer a { color:var(--primary); font-weight:600; }
+        .error-message { background:#fef2f2; color:#dc2626; padding:10px 15px; border-radius:var(--radius-sm); font-size:0.85rem; margin-bottom:15px; display:none; border:1px solid #fecaca; }
+        .success-message { background:#f0fdf4; color:#16a34a; padding:10px 15px; border-radius:var(--radius-sm); font-size:0.85rem; margin-bottom:15px; display:none; border:1px solid #bbf7d0; }
+        @media (max-width:768px) { .auth-sidebar{display:none;} .auth-form-section{padding:30px 20px;} .form-row{grid-template-columns:1fr;} }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-sidebar">
+                <h2>Join Our E-Library!</h2>
+                <p>Create your free account and start exploring thousands of educational resources.</p>
+                <ul class="features">
+                    <li><i class="fas fa-check-circle"></i> 100% Free for Students</li>
+                    <li><i class="fas fa-check-circle"></i> Instant Access to All Books</li>
+                    <li><i class="fas fa-check-circle"></i> Personal Reading Dashboard</li>
+                    <li><i class="fas fa-check-circle"></i> Save & Bookmark Books</li>
+                    <li><i class="fas fa-check-circle"></i> Track Your Progress</li>
+                </ul>
+            </div>
+            <div class="auth-form-section">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon"><i class="fas fa-book-open-reader"></i></div>
+                    <div class="logo-text">
+                        <h2>SchoolLib</h2>
+                        <span>E-Library Portal</span>
+                    </div>
+                </a>
+                <h3>Create Account</h3>
+                <p>Fill in your details to get started</p>
+
+                <div class="error-message" id="errorMsg"></div>
+                <div class="success-message" id="successMsg"></div>
+
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="regName" placeholder="Enter your full name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="regEmail" placeholder="your@school.edu" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Role</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-users"></i>
+                                <select id="regRole">
+                                    <option value="student">Student</option>
+                                    <option value="teacher">Teacher</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Class / Department</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-graduation-cap"></i>
+                                <input type="text" id="regClass" placeholder="e.g. Grade 10, SS2">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Student / Staff ID (Optional)</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-id-card"></i>
+                            <input type="text" id="regStudentId" placeholder="Enter your ID number">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="regPassword" placeholder="Min. 6 characters" required minlength="6">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="regConfirm" placeholder="Repeat password" required>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="auth-submit" id="regBtn">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    Already have an account? <a href="login.html">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script>
+        async function handleRegister(e) {
+            e.preventDefault();
+            const btn = document.getElementById('regBtn');
+            const errorMsg = document.getElementById('errorMsg');
+            const successMsg = document.getElementById('successMsg');
+
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const role = document.getElementById('regRole').value;
+            const studentClass = document.getElementById('regClass').value;
+            const studentId = document.getElementById('regStudentId').value;
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirm').value;
+
+            errorMsg.style.display = 'none';
+            successMsg.style.display = 'none';
+
+            if (password !== confirm) {
+                errorMsg.textContent = 'Passwords do not match!';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account...';
+
+            const result = await Auth.signUp(email, password, name, role, studentClass, studentId);
+
+            if (result.success) {
+                successMsg.textContent = 'Account created! Check your email to verify, then login.';
+                successMsg.style.display = 'block';
+                document.getElementById('registerForm').reset();
+                btn.innerHTML = '<i class="fas fa-check"></i> Account Created!';
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 3000);
+            } else {
+                errorMsg.textContent = result.error;
+                errorMsg.style.display = 'block';
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+            }
+        }
+    </script>
+</body>
+</html>

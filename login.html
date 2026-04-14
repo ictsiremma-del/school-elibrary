@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | School E-Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            padding: 20px;
+        }
+        .auth-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .auth-sidebar {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 50px 40px;
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .auth-sidebar h2 { font-size: 1.8rem; margin-bottom: 15px; }
+        .auth-sidebar p { opacity: 0.8; font-size: 0.95rem; line-height: 1.7; margin-bottom: 30px; }
+        .auth-sidebar .features { list-style: none; }
+        .auth-sidebar .features li {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 12px; font-size: 0.9rem; opacity: 0.9;
+        }
+        .auth-sidebar .features i { color: var(--secondary-light); }
+
+        .auth-form-section {
+            flex: 1;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .auth-form-section .logo { margin-bottom: 30px; }
+        .auth-form-section h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        .auth-form-section > p {
+            color: var(--text-medium);
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+        .form-group .input-wrapper {
+            position: relative;
+        }
+        .form-group .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: var(--transition);
+        }
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+        }
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            background: white;
+            cursor: pointer;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+        }
+        .form-options a { color: var(--primary); font-weight: 500; }
+
+        .auth-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        .auth-submit:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+        }
+        .auth-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+        .auth-footer a { color: var(--primary); font-weight: 600; }
+
+        .error-message {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 10px 15px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            display: none;
+            border: 1px solid #fecaca;
+        }
+        .success-message {
+            background: #f0fdf4;
+            color: #16a34a;
+            padding: 10px 15px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            display: none;
+            border: 1px solid #bbf7d0;
+        }
+
+        @media (max-width: 768px) {
+            .auth-sidebar { display: none; }
+            .auth-form-section { padding: 35px 25px; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-sidebar">
+                <h2>Welcome Back!</h2>
+                <p>Access your school's digital library with thousands of free educational resources.</p>
+                <ul class="features">
+                    <li><i class="fas fa-check-circle"></i> 500+ Free E-Books</li>
+                    <li><i class="fas fa-check-circle"></i> Read Online or Download</li>
+                    <li><i class="fas fa-check-circle"></i> Bookmark Your Favorites</li>
+                    <li><i class="fas fa-check-circle"></i> Track Reading Progress</li>
+                    <li><i class="fas fa-check-circle"></i> Available 24/7</li>
+                </ul>
+            </div>
+            <div class="auth-form-section">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon"><i class="fas fa-book-open-reader"></i></div>
+                    <div class="logo-text">
+                        <h2>SchoolLib</h2>
+                        <span>E-Library Portal</span>
+                    </div>
+                </a>
+                <h3>Sign In</h3>
+                <p>Enter your credentials to access your account</p>
+
+                <div class="error-message" id="errorMsg"></div>
+                <div class="success-message" id="successMsg"></div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="loginEmail" placeholder="your@school.edu" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="auth-submit" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    Don't have an account? <a href="register.html">Sign Up Free</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script>
+        async function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            const errorMsg = document.getElementById('errorMsg');
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+            errorMsg.style.display = 'none';
+
+            const result = await Auth.signIn(email, password);
+
+            if (result.success) {
+                // Check role and redirect
+                const user = await Auth.getCurrentUser();
+                if (user && user.profile && user.profile.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'dashboard.html';
+                }
+            } else {
+                errorMsg.textContent = result.error;
+                errorMsg.style.display = 'block';
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+            }
+        }
+
+        // Check if already logged in
+        (async () => {
+            if (await Auth.isLoggedIn()) {
+                window.location.href = 'dashboard.html';
+            }
+        })();
+    </script>
+</body>
+</html>

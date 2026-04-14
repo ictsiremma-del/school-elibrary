@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School E-Library | Digital Knowledge Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <nav class="nav-main">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-book-open-reader"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h2>SchoolLib</h2>
+                        <span>E-Library Portal</span>
+                    </div>
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="catalog.html">Catalog</a></li>
+                    <li><a href="catalog.html?category=featured">Featured</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li id="authNav"></li>
+                </ul>
+                <button class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-shape s1"></div>
+            <div class="hero-shape s2"></div>
+            <div class="hero-shape s3"></div>
+            <div class="hero-particles" id="particles"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span>Free Access for All Students & Teachers</span>
+                </div>
+                <h1>Your School's <span class="gradient-text">Digital Library</span></h1>
+                <p>Access hundreds of textbooks, novels, research papers, and educational resources — completely free. Read online or download for offline study.</p>
+
+                <div class="hero-search">
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="heroSearch" placeholder="Search for books, authors, subjects...">
+                        <select id="heroCategory">
+                            <option value="">All Subjects</option>
+                        </select>
+                        <button onclick="heroSearchAction()">
+                            <i class="fas fa-search"></i>
+                            <span>Search</span>
+                        </button>
+                    </div>
+                    <div class="search-tags">
+                        <span>Popular:</span>
+                        <a href="catalog.html?q=mathematics">Mathematics</a>
+                        <a href="catalog.html?q=physics">Physics</a>
+                        <a href="catalog.html?q=english">English</a>
+                        <a href="catalog.html?q=history">History</a>
+                    </div>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <i class="fas fa-book"></i>
+                        <div>
+                            <span class="stat-num" id="totalBooks">500+</span>
+                            <span class="stat-label">Books</span>
+                        </div>
+                    </div>
+                    <div class="hero-stat">
+                        <i class="fas fa-layer-group"></i>
+                        <div>
+                            <span class="stat-num">8</span>
+                            <span class="stat-label">Categories</span>
+                        </div>
+                    </div>
+                    <div class="hero-stat">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <span class="stat-num">1000+</span>
+                            <span class="stat-label">Students</span>
+                        </div>
+                    </div>
+                    <div class="hero-stat">
+                        <i class="fas fa-download"></i>
+                        <div>
+                            <span class="stat-num">Free</span>
+                            <span class="stat-label">Forever</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CATEGORIES ===== -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="overline"><i class="fas fa-th-large"></i> Browse by Subject</span>
+                <h2>Book Categories</h2>
+                <p>Find books organized by subject for easy access</p>
+            </div>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURED BOOKS ===== -->
+    <section class="featured-books">
+        <div class="container">
+            <div class="section-header">
+                <span class="overline"><i class="fas fa-star"></i> Recommended</span>
+                <h2>Featured Books</h2>
+                <p>Handpicked books recommended by teachers and librarians</p>
+            </div>
+            <div class="books-grid" id="featuredBooksGrid">
+                <!-- Loaded dynamically -->
+            </div>
+            <div class="section-cta">
+                <a href="catalog.html" class="btn btn-primary">
+                    View All Books <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RECENTLY ADDED ===== -->
+    <section class="recent-books">
+        <div class="container">
+            <div class="section-header">
+                <span class="overline"><i class="fas fa-clock"></i> Just Added</span>
+                <h2>Recently Added Books</h2>
+                <p>Check out the newest additions to our library</p>
+            </div>
+            <div class="books-grid" id="recentBooksGrid">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-it-works" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="overline"><i class="fas fa-info-circle"></i> Simple Steps</span>
+                <h2>How to Use the E-Library</h2>
+                <p>Get started in just a few simple steps</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+                    <h3>Create Account</h3>
+                    <p>Sign up with your school email. It's completely free for all students and teachers.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon"><i class="fas fa-search"></i></div>
+                    <h3>Find Books</h3>
+                    <p>Search by title, author, or subject. Browse categories to discover new books.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon"><i class="fas fa-book-reader"></i></div>
+                    <h3>Read Online</h3>
+                    <p>Open and read books directly in your browser. No downloads required.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-icon"><i class="fas fa-download"></i></div>
+                    <h3>Download PDF</h3>
+                    <p>Download books as PDF files for offline reading on any device.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <div class="cta-content">
+                    <h2>Ready to Start Reading?</h2>
+                    <p>Join hundreds of students already using the e-library. It's free, fast, and available 24/7.</p>
+                    <div class="cta-buttons">
+                        <a href="register.html" class="btn btn-white">
+                            <i class="fas fa-user-plus"></i> Create Free Account
+                        </a>
+                        <a href="catalog.html" class="btn btn-outline-white">
+                            <i class="fas fa-book"></i> Browse Books
+                        </a>
+                    </div>
+                </div>
+                <div class="cta-illustration">
+                    <i class="fas fa-book-open-reader"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon"><i class="fas fa-book-open-reader"></i></div>
+                        <div class="logo-text">
+                            <h2>SchoolLib</h2>
+                            <span>E-Library Portal</span>
+                        </div>
+                    </a>
+                    <p>A free digital library built for students and teachers. Access educational resources anytime, anywhere.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="catalog.html">Book Catalog</a></li>
+                        <li><a href="catalog.html?category=featured">Featured Books</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="dashboard.html">My Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="catalog.html?category=Mathematics">Mathematics</a></li>
+                        <li><a href="catalog.html?category=Science">Science</a></li>
+                        <li><a href="catalog.html?category=English">English</a></li>
+                        <li><a href="catalog.html?category=History">History</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#about">How It Works</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SchoolLib E-Library. Made with ❤️ for education. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
